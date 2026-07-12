@@ -1,0 +1,115 @@
+{
+	"name": "cpp2-syntax",
+	"publisher": "elazarcoh",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/elazarcoh/cpp2-syntax"
+	},
+	"displayName": "cpp2 (cppfront) Syntax Highlighting",
+	"description": "Syntax highlighting for cpp2 (cppfront) language",
+	"version": "0.0.13",
+	"preview": true,
+	"engines": {
+		"vscode": "^1.63.0"
+	},
+	"keywords": [
+		"syntax",
+		"highlighting",
+		"cpp2",
+		"cppfront"
+	],
+	"categories": [
+		"Programming Languages"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "cpp2",
+				"extensions": [
+					".cpp2",
+					".h2"
+				],
+				"configuration": "./language-configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "cpp2",
+				"scopeName": "source.cpp2",
+				"path": "./syntaxes/cpp2.tmLanguage",
+				"embeddedLanguages": {
+					"meta.embedded.block.cpp1": "javascript"
+				}
+			}
+		],
+		"configurationDefaults": {
+			"editor.tokenColorCustomizations": {
+				"[Default Dark+]": {
+					"textMateRules": [
+						{
+							"scope": "entity.name.variable.declaration.cpp2",
+							"settings": {
+								"foreground": "#76edfd"
+							}
+						},
+						{
+							"scope": "entity.name.function.declaration.cpp2",
+							"settings": {
+								"foreground": "#fde276"
+							}
+						}
+					]
+				},
+				"textMateRules": [
+					{
+						"scope": "entity.name.variable.declaration.cpp2",
+						"settings": {
+							"fontStyle": "bold"
+						}
+					},
+					{
+						"scope": "entity.name.function.declaration.cpp2",
+						"settings": {
+							"fontStyle": "bold"
+						}
+					},
+					{
+						"scope": "entity.name.type.declaration.cpp2",
+						"settings": {
+							"fontStyle": "bold"
+						}
+					}
+				]
+			}
+		},
+		"snippets": [
+			{
+				"language": "cpp2",
+				"path": "./snippets/cpp2.json"
+			}
+		]
+	},
+	"scripts": {
+		"build": "node ../utils/build.js",
+		"package": "npx @vscode/vsce package --yarn",
+		"prepack": "yarn build && npx shx cp  ../README.md ../LICENSE ./",
+		"vscode:prepublish": "yarn run prepack",
+		"publish": "npx @vscode/vsce publish --yarn"
+	},
+	"devDependencies": {
+		"@vscode/vsce": "^3.3.2",
+		"shx": "^0.4.0"
+	},
+	"__metadata": {
+		"id": "1159a37a-11e1-4b2a-ad00-03c84e188650",
+		"publisherId": "7d673311-7096-4a82-86dd-72ff5dbe35e9",
+		"publisherDisplayName": "Elazar Cohen",
+		"targetPlatform": "undefined",
+		"isApplicationScoped": false,
+		"updated": true,
+		"isPreReleaseVersion": false,
+		"installedTimestamp": 1771269982707,
+		"preRelease": false,
+		"size": 112837
+	}
+}

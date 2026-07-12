@@ -1,0 +1,117 @@
+{
+	"name": "motorola-68k-assembly",
+	"displayName": "Motorola 68000 Assembly Extension",
+	"description": "Adds syntax highlight for Motorola 68000 Assembly and its variants. Supports various assemblers and their directives.",
+	"version": "0.4.8",
+	"publisher": "clcxce",
+	"icon": "m68klogo.png",
+	"repository": {
+		"url": "https://github.com/georgjz/motorola-68k-assembly",
+		"type": "git"
+	},
+	"engines": {
+		"vscode": "^1.40.0"
+	},
+	"categories": [
+		"Programming Languages"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "as",
+				"aliases": [
+					"The Macroassembler AS (as)"
+				],
+				"extensions": [
+					".s",
+					".asm"
+				],
+				"configuration": "./configs/as-language-configuration.json"
+			},
+			{
+				"id": "vasmmot",
+				"aliases": [
+					"68k Assembly (vasmm68k_mot)"
+				],
+				"extensions": [
+					".s",
+					".asm"
+				],
+				"configuration": "./configs/vasm-mot-language-configuration.json"
+			},
+			{
+				"id": "vasmstd",
+				"aliases": [
+					"68k Assembly (vasmm68k_std)"
+				],
+				"extensions": [
+					".s",
+					".asm"
+				],
+				"configuration": "./configs/vasm-std-language-configuration.json"
+			},
+			{
+				"id": "codewarrior",
+				"aliases": [
+					"ColdFire 68k Assembly (CodeWarrior)"
+				],
+				"extensions": [
+					".s",
+					".asm"
+				],
+				"configuration": "./configs/codewarrior-language-configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "as",
+				"scopeName": "source.as",
+				"path": "./syntaxes/as.tmLanguage.json"
+			},
+			{
+				"language": "vasmmot",
+				"scopeName": "source.vasmmot",
+				"path": "./syntaxes/vasm_mot.tmLanguage.json"
+			},
+			{
+				"language": "vasmstd",
+				"scopeName": "source.vasmstd",
+				"path": "./syntaxes/vasm_std.tmLanguage.json"
+			},
+			{
+				"language": "codewarrior",
+				"scopeName": "source.codewarrior",
+				"path": "./syntaxes/code_warrior.tmLanguage.json"
+			},
+			{
+				"scopeName": "opcodes.m68000",
+				"path": "./syntaxes/68000opcodes.tmLanguage.json",
+				"injectTo": [
+					"source.vasmmot",
+					"source.vasmstd",
+					"source.codewarrior",
+					"source.as"
+				]
+			},
+			{
+				"scopeName": "directives.vasmm68kdirectives",
+				"path": "./syntaxes/vasmm68kdirectives.tmLanguage.json",
+				"injectTo": [
+					"source.vasmmot",
+					"source.vasmstd"
+				]
+			}
+		]
+	},
+	"__metadata": {
+		"id": "ac03b049-40cf-47eb-ab79-76cb21df0ecf",
+		"publisherId": "0f67651e-e49e-46b7-9226-8efa5a751bb0",
+		"publisherDisplayName": "clc_xce",
+		"targetPlatform": "undefined",
+		"updated": false,
+		"isPreReleaseVersion": false,
+		"installedTimestamp": 1771288431814,
+		"preRelease": false,
+		"size": 34322
+	}
+}

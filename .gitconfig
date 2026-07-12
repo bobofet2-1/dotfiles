@@ -1,0 +1,8 @@
+[core]
+	editor = \"C:\\Users\\bobof\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\code\" --wait
+
+[alias]
+lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(cyan)<%an>%'
+[user]
+	name = Bob
+	email = bobofet2@live.com
